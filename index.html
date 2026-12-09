@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Jannuel Dizon — Embedded Software Engineer</title>
+  <meta name="description" content="Jannuel Dizon — embedded software engineer working on firmware reliability, embedded Linux and Rust on microcontrollers. Philippine national team sport climber.">
+  <link rel="canonical" href="https://jannuel-dizon.github.io/JannuelDizon-Portfolio/">
+  <meta property="og:title" content="Jannuel Dizon — Embedded Software Engineer">
+  <meta property="og:description" content="Jannuel Dizon — embedded software engineer working on firmware reliability, embedded Linux and Rust on microcontrollers. Philippine national team sport climber.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jannuel-dizon.github.io/JannuelDizon-Portfolio/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="prompt" aria-hidden="true">$ whoami</p>
+      <h1>Jannuel Dizon</h1>
+      <p class="pitch">
+        <span class="sr-only">An engineer who gets the job done — the best way possible.</span>
+        <span class="typed" data-typed aria-hidden="true">An engineer who gets the job done — the best way possible.</span><span class="cursor" aria-hidden="true"></span>
+      </p>
+      <p class="tagline">Embedded software engineer · Philippine national team sport climber</p>
+      <p class="location">Rizal, Philippines</p>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to embedded systems and software engineering roles</p>
+      <ul class="links">
+        <li><a class="button primary" href="https://github.com/Jannuel-Dizon" rel="noopener">GitHub ↗</a></li>
+        <li><a class="button" href="mailto:jannuellaurodizon@gmail.com">Email →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <nav aria-label="Sections">
+    <div class="wrap nav-inner">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#now">Now</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#climbing">Climbing</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <section id="about" class="reveal">
+      <h2>About</h2>
+      <p>I'm an embedded software engineer and a Computer Engineering graduate of Ateneo de Manila University. I like work where reliability is the whole point: firmware that has to finish an update safely, recover from a lost connection, and report what actually happened. Outside work I compete in sport climbing for the Philippine national team. I'm looking for an embedded systems or software engineering role.</p>
+    </section>
+
+    <section id="now" class="reveal">
+      <h2>Now</h2>
+      <p class="subtitle">Updated December 2026</p>
+      <ul>
+        <li>Wrapping up my work as an embedded software engineer on an over-the-air firmware-update agent for industrial equipment.</li>
+        <li>Rewriting my rowing monitor firmware in Rust on Embassy, and tracking down why the Rust build drops sensor readings.</li>
+        <li>Building coding-pipeline, my plan → spec → build workflow for AI-assisted programming.</li>
+        <li>Training and competing with the Philippine national sport climbing team.</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+
+      <article>
+        <h3>Industrial OTA firmware updates</h3>
+        <p class="label">Professional work · code and company details are confidential</p>
+        <p>Embedded Linux work on an over-the-air firmware-update agent for industrial equipment. My part was mostly the on-device C++17 agent: keeping updates safe, resuming after lost connections and restarts, and reporting what actually happened. I built a Bash/iptables fault-injection tool that cuts network links on test hardware, used it to reproduce connection-loss failures, then fixed and rechecked them with a server engineer. I also added device-connection monitoring views and APIs in React and Spring Boot.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>C++17</li>
+          <li>Embedded Linux</li>
+          <li>OMA-DM</li>
+          <li>Modbus TCP</li>
+          <li>systemd</li>
+          <li>Spring Boot</li>
+          <li>React</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Open Rowing Monitor (ESP32-S3)</h3>
+        <p class="label">Personal project · in progress</p>
+        <p class="repo-link"><a href="https://github.com/Jannuel-Dizon/openrowingmonitor-ESP32S3-ZephyrOS" rel="noopener">Zephyr version on GitHub</a></p>
+        <p>An embedded rowing performance monitor for the ESP32-S3, inspired by Lars Berning's open-source Open Rowing Monitor. It reads flywheel pulses from a reed switch, runs a rowing physics model, and reports power, speed and stroke rate over Bluetooth FTMS so standard fitness apps can read them. I built it first in C++ on Zephyr RTOS and am now rewriting it in Rust on Embassy, with a hardware pulse counter for the sensor and a no_std core crate with host tests. It's still in progress: the Rust build currently drops some sensor readings.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Rust</li>
+          <li>Embassy</li>
+          <li>Zephyr RTOS</li>
+          <li>C++</li>
+          <li>ESP32-S3</li>
+          <li>Bluetooth LE</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>coding-pipeline</h3>
+        <p class="label">Personal project · active</p>
+        <p class="repo-link"><a href="https://github.com/Jannuel-Dizon/coding-pipeline" rel="noopener">GitHub</a></p>
+        <p>A development process for AI-assisted programming, packaged as configuration for OpenCode and Claude Code. Each change starts as a plan, becomes a spec checked against the real code and given a risk tier, and ends as a build report saying what ran and what didn't. After every document the process stops for a human to read it, and the whole record lives in the repository so either tool can pick up the work. Routine work runs on inexpensive models; critical changes stay on a frontier model with per-edit approval.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Claude Code</li>
+          <li>OpenCode</li>
+          <li>Bash</li>
+          <li>Python</li>
+          <li>Lean 4</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="experience" class="reveal">
+      <h2>Experience</h2>
+
+      <article>
+        <div class="item-head">
+          <h3>Embedded Software Engineer</h3>
+          <span class="date">Apr 2026 – present · Hybrid, Philippines</span>
+        </div>
+        <ul>
+          <li>Built reliability features for a C++17 update agent on an embedded Linux gateway. I persisted update state so interrupted updates resume and report accurately, and kept saved state backward-compatible.</li>
+          <li>Added retry, timeout and failure handling for unreliable networks and connected devices, and moved device firmware version sync to Modbus TCP.</li>
+          <li>Built a Bash/iptables fault-injection tool to reproduce connection-loss failures on target hardware.</li>
+          <li>Added device-connection monitoring views and APIs in React and Spring Boot.</li>
+        </ul>
+      </article>
+
+      <article>
+        <div class="item-head">
+          <h3>Embedded Engineering Intern</h3>
+          <span class="date">Jun 2025 – Apr 2026 · Remote</span>
+        </div>
+        <p class="org">Kashmir World Foundation</p>
+        <ul>
+          <li>Co-authored a mesh communication network planning document defining architectural requirements for wildlife monitoring systems.</li>
+          <li>Designed preliminary test frameworks for mesh network algorithms and researched embedded communication protocols.</li>
+        </ul>
+      </article>
+
+      <article>
+        <div class="item-head">
+          <h3>Engineering Intern</h3>
+          <span class="date">Jun – Aug 2024</span>
+        </div>
+        <p class="org">Ateneo Innovation Center</p>
+        <ul>
+          <li>Helped build prototypes for community projects, including ArcheoBot and an IoT weather station, using ESP32, Raspberry Pi and Jetson Nano.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education" class="reveal">
+      <h2>Education</h2>
+      <article>
+        <div class="item-head">
+          <h3>BS Computer Engineering</h3>
+          <span class="date">2025</span>
+        </div>
+        <p class="org">Ateneo de Manila University</p>
+        <ul>
+          <li>Thesis: a C++/CUDA simulation of real-time active noise control using the FxLMS algorithm.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Languages</dt>
+        <dd>C++17, C, Rust, Python, Java, Bash, JavaScript, Verilog</dd>
+        <dt>Embedded</dt>
+        <dd>Zephyr RTOS, Embassy, Embedded Linux, ESP32-S3, Raspberry Pi, Jetson Nano, FPGA</dd>
+        <dt>Protocols</dt>
+        <dd>OMA-DM, Modbus TCP, MQTT, HTTP/REST, Bluetooth LE</dd>
+        <dt>Tools</dt>
+        <dd>CMake, Docker, Git, systemd, Debian packaging, iptables, CUDA</dd>
+        <dt>AI-assisted engineering</dt>
+        <dd>Claude Code, OpenCode, spec-driven development</dd>
+      </dl>
+    </section>
+
+    <section id="climbing" class="reveal">
+      <h2>Climbing</h2>
+      <article>
+        <div class="item-head">
+          <h3>Philippine National Team, Sport Climbing</h3>
+          <span class="date">2025 – present</span>
+        </div>
+        <ul>
+          <li>Bronze, National Championships 2026, Lead</li>
+          <li>Finalist, National Championships 2026, Boulder (4th overall)</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Jannuel Dizon · Plain HTML and CSS, hosted on GitHub Pages</p>
+    </div>
+  </footer>
+</body>
+</html>
